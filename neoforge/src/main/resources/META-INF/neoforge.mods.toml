@@ -18,7 +18,7 @@ config = "united_minecraft.client.mixins.json"
 [[dependencies.united_minecraft]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.4,)"
+versionRange = "[26.4.0.0-beta,)"
 ordering = "NONE"
 side = "BOTH"
 
