@@ -77,6 +77,9 @@ public final class BlockDescriptions {
 	 */
 	private static final Set<String> AMBIGUOUS_WITH_UNDYED = Set.of("terracotta", "candle", "candle_cake", "shulker_box");
 
+	/** Materials whose bricks look different enough from the plain block to need their own description. */
+	private static final List<String> BRICK_MATERIALS = List.of("polished_calcite", "packed_ice", "snow");
+
 	public static MutableComponent describe(ItemStack stack) {
 		if (stack.isEmpty()) {
 			return Component.translatable("united_minecraft.narrate.hotbar_empty");
@@ -112,6 +115,13 @@ public final class BlockDescriptions {
 		// key the way the generic _bricks suffix normally would is actually wrong here.
 		if (path.startsWith("mud_brick")) {
 			return "mud_bricks";
+		}
+		// Same split for the bricks cut from polished calcite, packed ice and snow: they show
+		// mortar seams that the plain block (and, for snow, the thin snow layer) does not.
+		for (String material : BRICK_MATERIALS) {
+			if (path.startsWith(material + "_brick")) {
+				return material + "_bricks";
+			}
 		}
 		// Waxing a copper block (or lightning rod) is purely a gameplay flag that stops further
 		// oxidation - it never changes the texture (confirmed: there's no separate waxed_*

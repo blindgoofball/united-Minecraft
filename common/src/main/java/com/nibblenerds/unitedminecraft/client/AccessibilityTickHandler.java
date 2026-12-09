@@ -159,7 +159,9 @@ public final class AccessibilityTickHandler {
 			MarkerShareController.reset();
 			ScannerFilterController.reset();
 			SavedSearchController.reset();
-			ServerWorldSeed.reset();
+			ServerWorldFingerprint.reset();
+			ServerWorldId.reset();
+			WorldMigration.reset();
 			ScannerController.reset();
 			AutoWalkController.reset();
 			WaterExitController.reset();

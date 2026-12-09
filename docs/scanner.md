@@ -162,8 +162,18 @@ as its name, so a filter can hide it too. Shift+Z with no category selected says
 Shift+U places a named waypoint at your current location. Markers is a Scanner
 category that ignores distance and always lists everything you have placed in
 your current dimension. Markers are saved per world. On a multiplayer server a world is told apart by the server's
-address together with the seed the server reports, so two worlds on one address keep separate
-markers. Named blocks are kept the same way. Deleting a singleplayer world from the world
+address together with the world's spawn point, so two worlds on one address keep separate
+markers. Two worlds that spawn at the same spot cannot be told apart, and moving a world's spawn
+makes it look like a new world. On a server that has United Minecraft installed, the world gives
+itself an id the first time anyone joins, and that id is used instead, so the markers follow the
+world whichever address you reach it by.
+
+Markers and block names saved by Minecraft 26.3 on a server are found again when you join. If
+the address has one saved set, it moves into the world you joined. If it has several, a list
+asks which one this is, showing how many markers each has, a few of their names and when it
+was last used; choosing one moves it in, and "This Is a New World" leaves them for another
+world. The question comes back for each different world you join on that address until the
+sets are all placed, and Ask Me Later (or Escape) asks again next time. Named blocks are kept the same way. Deleting a singleplayer world from the world
 list also deletes its markers and block names.
 
 - Shift+Enter on a marker walks you to its exact coordinates.
