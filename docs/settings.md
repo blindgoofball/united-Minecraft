@@ -2,7 +2,7 @@
 
 [Documentation index](README.md)
 
-F6 opens the Settings hub, which has five categories. Each is its own short,
+F6 opens the Settings hub, which has six categories. Each is its own short,
 scrollable list with a Back button (or Escape) returning to the hub. Settings are
 saved to a config file shared across every world and server.
 
@@ -12,6 +12,7 @@ saved to a config file shared across every world and server.
 | Wall Tones | Range, volume, Tones or Noise style, the separate pulsing obstacle sound, and the ceiling sound |
 | Modes & Movement | Arrow-key camera turn speed (50% to 300%; snap-turn is unaffected); re-narrating Build Mode's cursor after a place, break or interact; whether Build Mode's area markers also limit height; Combat Mode Style (Lock On or Beacon); Bow Beacon; the Combat Mode attack-ready cue (off, Combat Mode only, or always); elytra flight alerts; walking the rest of the way after an elytra flight to a Scanner target; boat steering assist and boat shore and obstacle alerts; Eye of Ender sounds; Auto-Walk's always-sprint, open-doors and swim toggles; the mount jump charge cue |
 | General | Audio Cue Volume (5-100%, scaling every short sound cue the mod plays so they can be balanced against the game's own sound; Wall Tones and Structure Voices keep their own volume); title narration; ignoring marker shares from other players; whether switching hotbar slots reads the item's tooltip; Arrow Keys Stay Within a Slot Group; repeating Auto Crosshair Narration for the same block type; Durability Awareness and its warning and critical thresholds; Tool Harvest Awareness; Precise Coordinates; Map Beacon; Compass Beacon; the Attack and Use Keys swap |
+| Narrator | Whether screen narration reads an element's position (such as "3 of 9") and whether it reads the game's hints (such as "Press Tab to navigate to next element"); both are on by default |
 | AI Description | Experimental. Which service describes your surroundings - Google Gemini, Anthropic Claude, Ollama running on your own machine, or any OpenAI-compatible service - with its API key (where it needs one), model and server address. Only the chosen service's fields are shown |
 
 ## Keybindings
