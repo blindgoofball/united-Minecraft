@@ -10,6 +10,10 @@ Chests, furnaces, crafting tables, anvils, brewing stands, enchanting tables, th
 Recipe Book, your own inventory and the Creative inventory use the game's own keyboard
 navigation and narration, with a few additions:
 
+- Opening your inventory or a container puts keyboard focus on a slot straight away, so you
+  hear it without pressing Tab: the top-left slot of the main inventory grid on your own inventory screen, or the first slot of the
+  chest, dispenser or other container. (The Creative inventory keeps its search box focus.)
+
 - **Letters** jump to the next slot in the same group whose item name starts with that
   letter, wrapping around, so repeating it cycles through every match. A letter with
   Ctrl or Alt held is left to the game, so Alt+Q (drop one item), Ctrl+Q (drop the
