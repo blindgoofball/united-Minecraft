@@ -2031,6 +2031,29 @@ public final class ScannerController {
 	}
 
 	/**
+	 * A pumpkin or melon is a crop only while a stem of its kind is attached to it, bending toward
+	 * it - the same ones that grew it. Otherwise it is a building block, and a build made of them
+	 * would bury the real crops in the category. Any other block passes.
+	 */
+	private static boolean hasStemIfFruit(Level level, BlockPos pos, Block block) {
+		Block attachedStem;
+		if (block == Blocks.PUMPKIN) {
+			attachedStem = Blocks.ATTACHED_PUMPKIN_STEM;
+		} else if (block == Blocks.MELON) {
+			attachedStem = Blocks.ATTACHED_MELON_STEM;
+		} else {
+			return true;
+		}
+		for (Direction direction : Direction.Plane.HORIZONTAL) {
+			BlockState neighbor = level.getBlockState(pos.relative(direction));
+			if (neighbor.is(attachedStem) && neighbor.getValue(AttachedStemBlock.FACING) == direction.getOpposite()) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Full Crops-category membership, {@link #isCrop} plus the three stalk-clustered block
 	 * types {@link #scanCrops} branches off separately for its own clustering - used by {@link
 	 * #categoryHasAny}'s probe, which (unlike the real scan) doesn't need to tell those apart.
@@ -2321,7 +2344,7 @@ public final class ScannerController {
 					(state.is(Blocks.WATER) || state.is(Blocks.LAVA)) && OreDetection.isExposed(level, fastAccess::getBlockState, pos, eye))
 					|| scanBlocksAny(player, (pos, state) -> state.is(BlockTags.CLIMBABLE))
 					|| !scanFlatAreas(player).isEmpty();
-			case CROPS -> scanBlocksAny(player, (pos, state) -> cropMatches(state.getBlock()));
+			case CROPS -> scanBlocksAny(player, (pos, state) -> cropMatches(state.getBlock()) && hasStemIfFruit(level, pos, state.getBlock()));
 			case SEARCH -> !ref.searchTerm(searchTerm).isBlank() && scanBlocksAny(player, (pos, state) -> !state.isAir()
 					&& searchMatches(ref.searchTerm(searchTerm)).contains(state.getBlock())
 					&& OreDetection.isExposed(level, fastAccess::getBlockState, pos, eye));
@@ -2736,7 +2759,7 @@ public final class ScannerController {
 			if (collect(groups, block, pos)) {
 				return true;
 			}
-			if (!isCrop(block)) {
+			if (!isCrop(block) || !hasStemIfFruit(level, pos, block)) {
 				return true;
 			}
 			double distance = eye.distanceTo(Vec3.atCenterOf(pos));

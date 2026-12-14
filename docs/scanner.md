@@ -43,7 +43,7 @@ Markers and Search.
 | Items | Dropped items |
 | Ores | Ore you could actually see (see below) |
 | Trees | Trees, clustered into whole trees |
-| Crops | Farmland crops, stems, nether wart, cocoa, sweet berry bushes, saplings (including mangrove propagules and bamboo), cave vines bearing glow berries, grown bamboo, sugar cane, cactus, kelp and chorus plants (each stalk or plant one entry, with its height). "Ripe" is said when ready to harvest and nothing otherwise |
+| Crops | Farmland crops, stems, pumpkins and melons with a stem attached (placed ones do not count), nether wart, cocoa, sweet berry bushes, saplings (including mangrove propagules and bamboo), cave vines bearing glow berries, grown bamboo, sugar cane, cactus, kelp and chorus plants (each stalk or plant one entry, with its height). "Ripe" is said when ready to harvest and nothing otherwise |
 | Terrain | Liquids, climbables and flat areas (below) |
 | Biomes and Structures | Places worth exploring toward (below) |
 | Players | Every other player in your current dimension, at any distance |
