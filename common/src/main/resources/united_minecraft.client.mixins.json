@@ -8,6 +8,7 @@
 		"ScreenNarrationAccessorMixin",
 		"AbstractContainerScreenAccessorMixin",
 		"ContainerInitialFocusMixin",
+		"ContainerArrowGroupMixin",
 		"RecipeBookPageAccessorMixin",
 		"SlotWidgetMixin",
 		"ScreenNarrationDelayMixin",

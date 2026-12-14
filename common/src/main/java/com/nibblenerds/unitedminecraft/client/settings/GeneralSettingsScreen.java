@@ -24,6 +24,8 @@ final class GeneralSettingsScreen extends SettingsListScreen {
 				config.titleNarrationEnabled, value -> config.titleNarrationEnabled = value);
 		y = addToggle(x, y, "united_minecraft.settings_screen.hotbar_tooltips_enabled",
 				config.hotbarTooltipsEnabled, value -> config.hotbarTooltipsEnabled = value);
+		y = addToggle(x, y, "united_minecraft.settings_screen.arrow_keys_stay_in_slot_group",
+				config.arrowKeysStayInSlotGroup, value -> config.arrowKeysStayInSlotGroup = value);
 		y = addToggle(x, y, "united_minecraft.settings_screen.chat_sound_enabled",
 				config.chatSoundEnabled, value -> config.chatSoundEnabled = value);
 		y = addToggle(x, y, "united_minecraft.settings_screen.ignore_marker_shares",
