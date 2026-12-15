@@ -62,7 +62,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.animal.allay.Allay;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.animal.equine.Horse;
@@ -1143,8 +1142,8 @@ public final class ScannerController {
 			EntityTypes.VINDICATOR, Items.IRON_AXE);
 
 	/**
-	 * Held/worn items worth calling out: an Allay's carried item (its own inventory, not
-	 * equipment), then whatever's in the main hand (skipped when it's just the mob's always-on
+	 * Held/worn items worth calling out: whatever's in the main hand - an Allay's carried item
+	 * included - (skipped when it's just the mob's always-on
 	 * default weapon - see {@link #DEFAULT_MAINHAND_ITEM}), then any worn armor as one combined
 	 * "wearing" fragment. Generic across every {@link LivingEntity} rather than special-cased per
 	 * mob, so a zombie that picked up a helmet gets the same treatment as anything else.
@@ -1197,15 +1196,12 @@ public final class ScannerController {
 
 	private static List<Component> equipmentFragments(LivingEntity living, Player player) {
 		List<Component> fragments = new ArrayList<>();
-		if (living instanceof Allay allay && allay.hasItemInHand()) {
-			fragments.add(Component.translatable("united_minecraft.narrate.mob_holding",
-					ItemDescriptions.describe(allay.getInventory().getItem(0), player, false, false)));
-		} else {
-			ItemStack mainHand = living.getItemBySlot(EquipmentSlot.MAINHAND);
-			if (!mainHand.isEmpty() && mainHand.getItem() != DEFAULT_MAINHAND_ITEM.get(living.getType())) {
-				fragments.add(Component.translatable(
-						"united_minecraft.narrate.mob_holding", ItemDescriptions.describe(mainHand, player, false, false)));
-			}
+		// An Allay's carried item is its main hand too, which the server syncs; its inventory is
+		// not synced, so reading that on the client found an empty stack and said "holding air".
+		ItemStack mainHand = living.getItemBySlot(EquipmentSlot.MAINHAND);
+		if (!mainHand.isEmpty() && mainHand.getItem() != DEFAULT_MAINHAND_ITEM.get(living.getType())) {
+			fragments.add(Component.translatable(
+					"united_minecraft.narrate.mob_holding", ItemDescriptions.describe(mainHand, player, false, false)));
 		}
 		MutableComponent armor = null;
 		for (EquipmentSlot slot : new EquipmentSlot[] {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
