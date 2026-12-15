@@ -761,6 +761,7 @@
 	"united_minecraft.glossary.combat_cue": "Your weapon has fully recharged and is ready to swing at full strength",
 	"united_minecraft.glossary.combat_beacon_ping": "Beacon ping, for Combat Mode Beacon and Bow Beacon: plays from the direction you need to aim, repeating faster as you turn toward it, lower in pitch when you need to look up and higher when you need to look down",
 	"united_minecraft.glossary.combat_beacon_lock": "Beacon lock: a solid tone that replaces the pings while you are aimed on target - for the Bow Beacon, while a shot from where you are aiming would actually hit",
+	"united_minecraft.glossary.blocked_shot": "Blocked shot: a dull thud, repeating, while a locked-on bow, crossbow or trident is aimed at its target but a block would stop the shot before it arrives",
 	"united_minecraft.glossary.mount_jump_ready": "Your mount's jump is fully charged - release Jump to leap",
 	"united_minecraft.glossary.elytra_warning": "Elytra warning beep - a wall, hard landing, harmful ground or lava is coming up; it quickens as it nears",
 	"united_minecraft.glossary.elytra_safe_landing": "Elytra safe landing - a gentle touchdown is predicted",

@@ -11,6 +11,8 @@ Settings (Combat Mode Style).
 **Lock On** keeps you facing the nearest hostile mob, switching target as the
 fight moves. You can still walk, strafe and jump freely while your aim stays
 locked. Turning it on disables Build Mode if that was on.
+With a bow, crossbow or trident ready, it aims the arc for you, and a dull thud
+repeats whenever a block would stop the shot before it reaches the mob.
 
 **Beacon** leaves the camera entirely yours and guides you by sound:
 

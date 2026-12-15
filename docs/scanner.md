@@ -153,7 +153,9 @@ as its name, so a filter can hide it too. Shift+Z with no category selected says
   locked on aims with a real ballistic arc, so shots land at range. Riptide
   tridents and crossbow fireworks aim plain. With
   [Bow Beacon](combat.md#bow-beacon) on, the lock stops steering the camera while
-  you hold a bow or crossbow.
+  you hold a bow or crossbow. When the lock has aimed the shot but a block would
+  stop it before it reaches the target, a dull thud repeats until the way is
+  clear (the Sound Glossary has it as Blocked shot).
 - An arrow that connects, locked on or not, gets a confirmation cue at full
   volume regardless of distance, and a kill gets its own lower thud-and-ding.
 
