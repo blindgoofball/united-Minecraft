@@ -121,6 +121,22 @@ public final class ClientKeyBindings {
 	/** Was Alt+J - see {@link #BUILD_CYCLE_FACING_REVERSE}. */
 	public static final KeybindAction BUILD_CYCLE_FACING_REVERSE = new KeybindAction("build_cycle_facing_reverse",
 			KeybindCategory.BUILD_MODE, new Keybind(InputConstants.KEY_J, InputConstants.MOD_ALT), KeybindContext.BUILD_MODE);
+	/**
+	 * Ctrl plus the cursor keys - place a block against the neighbor of the cursor cell on that side, relative to the
+	 * cursor's orientation like the cursor keys themselves. See {@code BuildModeController#placeAgainstSide}.
+	 */
+	public static final KeybindAction BUILD_PLACE_AGAINST_LEFT = new KeybindAction("build_place_against_left",
+			KeybindCategory.BUILD_MODE, new Keybind(InputConstants.KEY_LEFT, InputConstants.MOD_CONTROL), KeybindContext.BUILD_MODE);
+	public static final KeybindAction BUILD_PLACE_AGAINST_RIGHT = new KeybindAction("build_place_against_right",
+			KeybindCategory.BUILD_MODE, new Keybind(InputConstants.KEY_RIGHT, InputConstants.MOD_CONTROL), KeybindContext.BUILD_MODE);
+	public static final KeybindAction BUILD_PLACE_AGAINST_FORWARD = new KeybindAction("build_place_against_forward",
+			KeybindCategory.BUILD_MODE, new Keybind(InputConstants.KEY_UP, InputConstants.MOD_CONTROL), KeybindContext.BUILD_MODE);
+	public static final KeybindAction BUILD_PLACE_AGAINST_BACK = new KeybindAction("build_place_against_back",
+			KeybindCategory.BUILD_MODE, new Keybind(InputConstants.KEY_DOWN, InputConstants.MOD_CONTROL), KeybindContext.BUILD_MODE);
+	public static final KeybindAction BUILD_PLACE_AGAINST_ABOVE = new KeybindAction("build_place_against_above",
+			KeybindCategory.BUILD_MODE, new Keybind(InputConstants.KEY_PAGEUP, InputConstants.MOD_CONTROL), KeybindContext.BUILD_MODE);
+	public static final KeybindAction BUILD_PLACE_AGAINST_BELOW = new KeybindAction("build_place_against_below",
+			KeybindCategory.BUILD_MODE, new Keybind(InputConstants.KEY_PAGEDOWN, InputConstants.MOD_CONTROL), KeybindContext.BUILD_MODE);
 	/** Ctrl+J - shares J with {@link #BUILD_CYCLE_FACING} since both adjust how the next block places. */
 	public static final KeybindAction BUILD_TOGGLE_UPPER_HALF = new KeybindAction("build_toggle_upper_half",
 			KeybindCategory.BUILD_MODE, new Keybind(InputConstants.KEY_J, InputConstants.MOD_CONTROL), KeybindContext.BUILD_MODE);

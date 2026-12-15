@@ -63,6 +63,7 @@ key or modifier combination in United Minecraft's own Keybindings screen
 | G | Walk to the cursor |
 | J (Alt+J reverses) | Cycle placement facing |
 | Ctrl+J | Toggle upper or lower half placement |
+| Ctrl+Left / Right / Up / Down, Ctrl+Page Up / Page Down | Place a block in the cursor cell, resting against the block on that side of it |
 | M (Alt+M clears) | Place an area marker, then a second to lock the cursor between them |
 
 ## Inside menus
