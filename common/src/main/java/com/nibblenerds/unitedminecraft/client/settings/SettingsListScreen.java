@@ -110,9 +110,17 @@ abstract class SettingsListScreen extends Screen {
 		maxScrollOffset = rowBaseY.isEmpty() ? 0
 				: Math.max(0, (rowBaseY.get(rowBaseY.size() - 1) + ROW_HEIGHT) - this.height);
 		applyScroll();
+	}
 
-		// Keyboard focus always starts on the first row, at the top of the list, rather than
-		// wherever vanilla's focus handling happens to leave it.
+	/**
+	 * Keyboard focus always starts on the first row, at the top of the list. Vanilla calls this
+	 * right after {@link #init()}, and its own version presses Tab from wherever focus already is
+	 * when the last input was the keyboard - so focusing the first row inside {@code init()}
+	 * itself, as this class once did, ended with the second row focused whenever the screen was
+	 * opened from the keyboard.
+	 */
+	@Override
+	protected void setInitialFocus() {
 		if (!rows.isEmpty()) {
 			setInitialFocus(rows.get(0));
 		}
