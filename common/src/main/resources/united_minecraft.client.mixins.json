@@ -13,7 +13,6 @@
 		"NarrationElementOutputMixin",
 		"RecipeBookPageAccessorMixin",
 		"SlotWidgetMixin",
-		"MerchantTradeOfferMixin",
 		"ScreenNarrationDelayMixin",
 		"AdvancementsScreenAccessorMixin",
 		"AdvancementTabMixin",

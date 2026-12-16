@@ -35,8 +35,6 @@ navigation and narration, with a few additions:
   which the game never says. It is rebindable in the Keybindings screen.
 - A bundle's slot also says how full it is and what is in it, the selected item first.
 - A slot is said again when what is in it changes while you are on it.
-- A villager's trades read each item as a normal tooltip (name, enchantments, effects and so
-  on), even with Advanced Tooltips (F3+H) on, so they never read an item's id or component count.
 
 ## Advancements
 
