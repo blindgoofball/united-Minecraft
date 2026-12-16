@@ -20,10 +20,6 @@ final class GeneralSettingsScreen extends SettingsListScreen {
 		y = addSlider(x, y, 5.0, 100.0, 5.0, config.cueVolume,
 				"united_minecraft.settings_screen.cue_volume",
 				value -> config.cueVolume = (int) Math.round(value));
-		y = addToggle(x, y, "united_minecraft.settings_screen.title_narration_enabled",
-				config.titleNarrationEnabled, value -> config.titleNarrationEnabled = value);
-		y = addToggle(x, y, "united_minecraft.settings_screen.hotbar_tooltips_enabled",
-				config.hotbarTooltipsEnabled, value -> config.hotbarTooltipsEnabled = value);
 		y = addToggle(x, y, "united_minecraft.settings_screen.arrow_keys_stay_in_slot_group",
 				config.arrowKeysStayInSlotGroup, value -> config.arrowKeysStayInSlotGroup = value);
 		y = addToggle(x, y, "united_minecraft.settings_screen.chat_sound_enabled",

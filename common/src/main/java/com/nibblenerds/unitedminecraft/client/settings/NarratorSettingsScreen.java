@@ -3,7 +3,7 @@ package com.nibblenerds.unitedminecraft.client.settings;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
-/** What vanilla's screen narration says besides the name of the focused element - see {@link com.nibblenerds.unitedminecraft.client.mixin.NarrationFilterMixin}. */
+/** What the game says besides the name of the focused element: screen narration, on-screen titles and hotbar tooltips - see {@link com.nibblenerds.unitedminecraft.client.mixin.NarrationFilterMixin}. */
 final class NarratorSettingsScreen extends SettingsListScreen {
 	NarratorSettingsScreen() {
 		super(Component.translatable("united_minecraft.narrator_settings_screen.title"));
