@@ -19,6 +19,10 @@ final class NarratorSettingsScreen extends SettingsListScreen {
 				config.narrateElementPositions, value -> config.narrateElementPositions = value);
 		y = addToggle(x, y, "united_minecraft.narrator_settings_screen.hints",
 				config.narrateHints, value -> config.narrateHints = value);
+		y = addToggle(x, y, "united_minecraft.settings_screen.title_narration_enabled",
+				config.titleNarrationEnabled, value -> config.titleNarrationEnabled = value);
+		y = addToggle(x, y, "united_minecraft.settings_screen.hotbar_tooltips_enabled",
+				config.hotbarTooltipsEnabled, value -> config.hotbarTooltipsEnabled = value);
 
 		addButton(x, y + ROW_SPACING, "united_minecraft.settings_screen.back", this::onClose);
 	}
