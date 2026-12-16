@@ -1,5 +1,8 @@
 package com.nibblenerds.unitedminecraft.client.settings;
 
+import java.util.List;
+import java.util.Locale;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
@@ -19,6 +22,10 @@ final class NarratorSettingsScreen extends SettingsListScreen {
 				config.narrateElementPositions, value -> config.narrateElementPositions = value);
 		y = addToggle(x, y, "united_minecraft.narrator_settings_screen.hints",
 				config.narrateHints, value -> config.narrateHints = value);
+		y = addCycle(x, y, "united_minecraft.narrator_settings_screen.slot_position",
+				List.of(UnitedMinecraftConfig.SlotPositionStyle.values()), config.slotPositionStyle,
+				style -> Component.translatable("united_minecraft.narrator_settings_screen.slot_position." + style.name().toLowerCase(Locale.ROOT)),
+				value -> config.slotPositionStyle = value);
 		y = addToggle(x, y, "united_minecraft.settings_screen.title_narration_enabled",
 				config.titleNarrationEnabled, value -> config.titleNarrationEnabled = value);
 		y = addToggle(x, y, "united_minecraft.settings_screen.hotbar_tooltips_enabled",

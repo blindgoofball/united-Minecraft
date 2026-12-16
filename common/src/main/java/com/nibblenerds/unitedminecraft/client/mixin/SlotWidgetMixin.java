@@ -7,6 +7,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.nibblenerds.unitedminecraft.client.ItemDescriptions;
+import com.nibblenerds.unitedminecraft.client.SlotLabels;
+import com.nibblenerds.unitedminecraft.client.settings.UnitedMinecraftConfig;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
@@ -35,6 +37,10 @@ public abstract class SlotWidgetMixin {
 	 */
 	@Inject(method = "createNarrationTitle", at = @At("RETURN"), cancellable = true)
 	private void unitedMinecraft$addCarried(Component name, Component position, CallbackInfoReturnable<Component> cir) {
+		Component title = SlotLabels.rebuild(UnitedMinecraftConfig.get().slotPositionStyle, cir.getReturnValue());
+		if (title != cir.getReturnValue()) {
+			cir.setReturnValue(title);
+		}
 		if (Minecraft.getInstance().player == null) {
 			return;
 		}

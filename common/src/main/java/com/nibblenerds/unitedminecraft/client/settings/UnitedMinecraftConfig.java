@@ -127,6 +127,8 @@ public final class UnitedMinecraftConfig {
 	public boolean narrateElementPositions = true;
 	/** Screen narration includes the game's hints and usage text, such as "Press Tab to navigate". */
 	public boolean narrateHints = true;
+	/** How much of a slot's group and position an inventory screen reads - see {@link com.nibblenerds.unitedminecraft.client.SlotLabels}. */
+	public SlotPositionStyle slotPositionStyle = SlotPositionStyle.FULL;
 	/** Spoken and audio alerts while gliding on an elytra - see {@link ElytraAwarenessController}. */
 	public boolean elytraAwarenessEnabled = true;
 	/** After an elytra flight to a Scanner target lands short of it, walk the rest of the way - see {@link ElytraLandingController}. */
@@ -164,6 +166,14 @@ public final class UnitedMinecraftConfig {
 	public boolean structureVoiceNarrate = false;
 	/** Structure ids never announced, e.g. {@code "minecraft:mineshaft"} - only editable in the file for now. */
 	public List<String> structureVoiceMuted = new ArrayList<>();
+
+	/** How much of a slot's group and position an inventory screen reads. */
+	public enum SlotPositionStyle {
+		/** The game's own: "Hotbar slot, 2 out of 9". */
+		FULL,
+		/** "Hotbar 2", and in a grid "Inventory, row 2, column 3". */
+		BRIEF
+	}
 
 	/**
 	 * How Combat Mode points the player at the nearest hostile: {@code LOCK_ON} takes over the
@@ -247,6 +257,10 @@ public final class UnitedMinecraftConfig {
 		if (combatCueMode == null) {
 			LOGGER.warn("Setting combatCueMode was missing or not a recognised value, using {}", CombatCueMode.COMBAT_MODE_ONLY);
 			combatCueMode = CombatCueMode.COMBAT_MODE_ONLY;
+		}
+		if (slotPositionStyle == null) {
+			LOGGER.warn("Setting slotPositionStyle was missing or not a recognised value, using {}", SlotPositionStyle.FULL);
+			slotPositionStyle = SlotPositionStyle.FULL;
 		}
 		if (combatStyle == null) {
 			LOGGER.warn("Setting combatStyle was missing or not a recognised value, using {}", CombatStyle.LOCK_ON);
