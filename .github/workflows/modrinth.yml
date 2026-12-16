@@ -84,7 +84,7 @@ jobs:
               --argjson dependencies "$DEPENDENCIES" \
               '{name: $name, version_number: $number, changelog: $changelog,
                 dependencies: $dependencies, game_versions: [$game], version_type: $type,
-                loaders: [$loader], featured: true, status: "listed", project_id: $project,
+                loaders: [$loader], featured: false, status: "listed", project_id: $project,
                 file_parts: [$file], primary_file: $file}' > "data-$LOADER.json"
 
             echo "::group::$LOADER version"
