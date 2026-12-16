@@ -11,9 +11,10 @@ import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationThunk;
 
 /**
- * Every part of a screen's narration - names, positions ("3 of 9"), hints and usage ("Press Tab
- * to navigate") - is added to the collector by element type, so leaving a type out here leaves it
- * out of what is spoken, wherever in the game it came from. Controlled by the Narrator settings.
+ * Every part of a screen's narration is added to the collector by element type, so leaving a type
+ * out here leaves it out of what is spoken, wherever in the game it came from. Positions ("3 of 9")
+ * go by type. Hints and usage cannot: vanilla files item tooltips under the same types, so
+ * {@link NarrationElementOutputMixin} removes the game's instructions by translation key instead.
  */
 @Mixin(targets = "net.minecraft.client.gui.narration.ScreenNarrationCollector$Output")
 public abstract class NarrationFilterMixin {
@@ -21,8 +22,7 @@ public abstract class NarrationFilterMixin {
 			at = @At("HEAD"), cancellable = true)
 	private void unitedMinecraft$filter(NarratedElementType type, NarrationThunk<?> contents, CallbackInfo ci) {
 		UnitedMinecraftConfig config = UnitedMinecraftConfig.get();
-		if (type == NarratedElementType.POSITION && !config.narrateElementPositions
-				|| (type == NarratedElementType.HINT || type == NarratedElementType.USAGE) && !config.narrateHints) {
+		if (type == NarratedElementType.POSITION && !config.narrateElementPositions) {
 			ci.cancel();
 		}
 	}
