@@ -1,0 +1,31 @@
+package com.nibblenerds.unitedminecraft.client.settings;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+
+/** What vanilla's screen narration says besides the name of the focused element - see {@link com.nibblenerds.unitedminecraft.client.mixin.NarrationFilterMixin}. */
+final class NarratorSettingsScreen extends SettingsListScreen {
+	NarratorSettingsScreen() {
+		super(Component.translatable("united_minecraft.narrator_settings_screen.title"));
+	}
+
+	@Override
+	protected void addRows() {
+		UnitedMinecraftConfig config = UnitedMinecraftConfig.get();
+		int x = this.width / 2 - ROW_WIDTH / 2;
+		int y = 0;
+
+		y = addToggle(x, y, "united_minecraft.narrator_settings_screen.positions",
+				config.narrateElementPositions, value -> config.narrateElementPositions = value);
+		y = addToggle(x, y, "united_minecraft.narrator_settings_screen.hints",
+				config.narrateHints, value -> config.narrateHints = value);
+
+		addButton(x, y + ROW_SPACING, "united_minecraft.settings_screen.back", this::onClose);
+	}
+
+	@Override
+	public void onClose() {
+		UnitedMinecraftConfig.save();
+		Minecraft.getInstance().gui.setScreen(new SettingsScreen());
+	}
+}

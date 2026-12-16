@@ -70,6 +70,7 @@ public final class SoundGlossaryScreen extends Screen {
 			GlossaryEntry.vanilla("united_minecraft.glossary.combat_cue", SoundEvents.NOTE_BLOCK_XYLOPHONE::value, 0.5f, 1.4f),
 			new GlossaryEntry("united_minecraft.glossary.combat_beacon_ping", CombatBeacon::previewPing),
 			new GlossaryEntry("united_minecraft.glossary.combat_beacon_lock", CombatBeacon::previewLock),
+			GlossaryEntry.vanilla("united_minecraft.glossary.blocked_shot", SoundEvents.NOTE_BLOCK_BASEDRUM::value, 0.8f, 0.7f),
 			GlossaryEntry.vanilla("united_minecraft.glossary.mount_jump_ready", SoundEvents.NOTE_BLOCK_HARP::value, 0.6f, 1.6f),
 			GlossaryEntry.vanilla("united_minecraft.glossary.map_beacon_chime", () -> SoundEvents.BELL_BLOCK, 1.0f, 1.0f),
 			GlossaryEntry.vanilla("united_minecraft.glossary.elytra_warning", SoundEvents.NOTE_BLOCK_BIT::value, 0.8f, 1.8f),

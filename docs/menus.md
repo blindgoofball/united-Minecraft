@@ -10,6 +10,13 @@ Chests, furnaces, crafting tables, anvils, brewing stands, enchanting tables, th
 Recipe Book, your own inventory and the Creative inventory use the game's own keyboard
 navigation and narration, with a few additions:
 
+- Opening your inventory or a container puts keyboard focus on a slot straight away, so you
+  hear it without pressing Tab: the top-left slot of the main inventory grid on your own inventory screen, or the first slot of the
+  chest, dispenser or other container. (The Creative inventory keeps its search box focus.)
+- Arrow keys move between slot groups too: down from the bottom row of your inventory reaches
+  the hotbar. The General setting **Arrow Keys Stay Within a Slot Group** (off by default) makes
+  an arrow key at the edge of a group do nothing instead; Tab still moves between groups.
+
 - **Letters** jump to the next slot in the same group whose item name starts with that
   letter, wrapping around, so repeating it cycles through every match. A letter with
   Ctrl or Alt held is left to the game, so Alt+Q (drop one item), Ctrl+Q (drop the
@@ -28,6 +35,8 @@ navigation and narration, with a few additions:
   which the game never says. It is rebindable in the Keybindings screen.
 - A bundle's slot also says how full it is and what is in it, the selected item first.
 - A slot is said again when what is in it changes while you are on it.
+- A villager's trades read each item as a normal tooltip (name, enchantments, effects and so
+  on), even with Advanced Tooltips (F3+H) on, so they never read an item's id or component count.
 
 ## Advancements
 

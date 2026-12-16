@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+import com.nibblenerds.unitedminecraft.client.combat.BlockedShotCue;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -175,7 +176,9 @@ public final class CameraUtil {
 		double speed = launchSpeed(player);
 		if (speed > 0.0) {
 			aimBallisticAt(player, center, speed);
+			BlockedShotCue.check(player, target, speed);
 		} else {
+			BlockedShotCue.reset();
 			aimAt(player, center);
 		}
 	}

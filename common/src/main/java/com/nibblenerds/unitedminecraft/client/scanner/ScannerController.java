@@ -62,7 +62,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.animal.allay.Allay;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.animal.equine.Horse;
@@ -1143,8 +1142,8 @@ public final class ScannerController {
 			EntityTypes.VINDICATOR, Items.IRON_AXE);
 
 	/**
-	 * Held/worn items worth calling out: an Allay's carried item (its own inventory, not
-	 * equipment), then whatever's in the main hand (skipped when it's just the mob's always-on
+	 * Held/worn items worth calling out: whatever's in the main hand - an Allay's carried item
+	 * included - (skipped when it's just the mob's always-on
 	 * default weapon - see {@link #DEFAULT_MAINHAND_ITEM}), then any worn armor as one combined
 	 * "wearing" fragment. Generic across every {@link LivingEntity} rather than special-cased per
 	 * mob, so a zombie that picked up a helmet gets the same treatment as anything else.
@@ -1197,15 +1196,12 @@ public final class ScannerController {
 
 	private static List<Component> equipmentFragments(LivingEntity living, Player player) {
 		List<Component> fragments = new ArrayList<>();
-		if (living instanceof Allay allay && allay.hasItemInHand()) {
-			fragments.add(Component.translatable("united_minecraft.narrate.mob_holding",
-					ItemDescriptions.describe(allay.getInventory().getItem(0), player, false, false)));
-		} else {
-			ItemStack mainHand = living.getItemBySlot(EquipmentSlot.MAINHAND);
-			if (!mainHand.isEmpty() && mainHand.getItem() != DEFAULT_MAINHAND_ITEM.get(living.getType())) {
-				fragments.add(Component.translatable(
-						"united_minecraft.narrate.mob_holding", ItemDescriptions.describe(mainHand, player, false, false)));
-			}
+		// An Allay's carried item is its main hand too, which the server syncs; its inventory is
+		// not synced, so reading that on the client found an empty stack and said "holding air".
+		ItemStack mainHand = living.getItemBySlot(EquipmentSlot.MAINHAND);
+		if (!mainHand.isEmpty() && mainHand.getItem() != DEFAULT_MAINHAND_ITEM.get(living.getType())) {
+			fragments.add(Component.translatable(
+					"united_minecraft.narrate.mob_holding", ItemDescriptions.describe(mainHand, player, false, false)));
 		}
 		MutableComponent armor = null;
 		for (EquipmentSlot slot : new EquipmentSlot[] {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
@@ -2031,6 +2027,29 @@ public final class ScannerController {
 	}
 
 	/**
+	 * A pumpkin or melon is a crop only while a stem of its kind is attached to it, bending toward
+	 * it - the same ones that grew it. Otherwise it is a building block, and a build made of them
+	 * would bury the real crops in the category. Any other block passes.
+	 */
+	private static boolean hasStemIfFruit(Level level, BlockPos pos, Block block) {
+		Block attachedStem;
+		if (block == Blocks.PUMPKIN) {
+			attachedStem = Blocks.ATTACHED_PUMPKIN_STEM;
+		} else if (block == Blocks.MELON) {
+			attachedStem = Blocks.ATTACHED_MELON_STEM;
+		} else {
+			return true;
+		}
+		for (Direction direction : Direction.Plane.HORIZONTAL) {
+			BlockState neighbor = level.getBlockState(pos.relative(direction));
+			if (neighbor.is(attachedStem) && neighbor.getValue(AttachedStemBlock.FACING) == direction.getOpposite()) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Full Crops-category membership, {@link #isCrop} plus the three stalk-clustered block
 	 * types {@link #scanCrops} branches off separately for its own clustering - used by {@link
 	 * #categoryHasAny}'s probe, which (unlike the real scan) doesn't need to tell those apart.
@@ -2321,7 +2340,7 @@ public final class ScannerController {
 					(state.is(Blocks.WATER) || state.is(Blocks.LAVA)) && OreDetection.isExposed(level, fastAccess::getBlockState, pos, eye))
 					|| scanBlocksAny(player, (pos, state) -> state.is(BlockTags.CLIMBABLE))
 					|| !scanFlatAreas(player).isEmpty();
-			case CROPS -> scanBlocksAny(player, (pos, state) -> cropMatches(state.getBlock()));
+			case CROPS -> scanBlocksAny(player, (pos, state) -> cropMatches(state.getBlock()) && hasStemIfFruit(level, pos, state.getBlock()));
 			case SEARCH -> !ref.searchTerm(searchTerm).isBlank() && scanBlocksAny(player, (pos, state) -> !state.isAir()
 					&& searchMatches(ref.searchTerm(searchTerm)).contains(state.getBlock())
 					&& OreDetection.isExposed(level, fastAccess::getBlockState, pos, eye));
@@ -2736,7 +2755,7 @@ public final class ScannerController {
 			if (collect(groups, block, pos)) {
 				return true;
 			}
-			if (!isCrop(block)) {
+			if (!isCrop(block) || !hasStemIfFruit(level, pos, block)) {
 				return true;
 			}
 			double distance = eye.distanceTo(Vec3.atCenterOf(pos));

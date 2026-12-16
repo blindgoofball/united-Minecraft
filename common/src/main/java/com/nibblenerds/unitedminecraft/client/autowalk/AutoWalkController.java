@@ -25,9 +25,9 @@ import net.minecraft.world.entity.animal.happyghast.HappyGhast;
 import net.minecraft.world.entity.animal.nautilus.AbstractNautilus;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.level.pathfinder.PathFinder;
-import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -342,7 +342,13 @@ public final class AutoWalkController {
 			return;
 		}
 		boolean swimming = player.isInWater() && UnitedMinecraftConfig.get().autoWalkSwim;
-		boolean needsJump = swimming || (player.onGround() || player.onClimbable()) && nextPos.getY() > Mth.floor(player.getY() + 0.1);
+		// The waypoint is the cell above its floor, which for a slab or soul sand is lower than the
+		// cell itself, so the step is judged by the floor's real height - except on a ladder or vine,
+		// where there is no floor to measure.
+		boolean steppingUp = nextPos.getY() > Mth.floor(player.getY() + 0.1)
+				&& (player.onClimbable() || StepHeights.needsJump(player.getY(),
+						WalkNodeEvaluator.getFloorLevel(level, nextPos), player.maxUpStep()));
+		boolean needsJump = swimming || (player.onGround() || player.onClimbable()) && steppingUp;
 		boolean sprint = client.options.keySprint.isDown() || UnitedMinecraftConfig.get().autoWalkAutoSprint;
 		((RouteInput) player.input).setWalking(needsJump, sprint);
 	}

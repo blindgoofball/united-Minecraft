@@ -220,6 +220,9 @@ public final class BuildModeController {
 	private static BlockPos areaCornerA;
 	private static BlockPos areaCornerB;
 	private static Direction selectedFacing;
+	// Set while a Ctrl+cursor key placement is under way: the neighbor of the cursor cell, as a direction
+	// from it, that the placement rests against - and only that one. Cleared once it has been attempted.
+	private static Direction placeAgainst;
 	// Nudges stairs/slabs/trapdoors to place their upper half instead of the lower - see
 	// #attemptPlacementSequence's hitLocation construction and #faceTryOrder for how this
 	// actually steers vanilla's own HALF-picking logic.
@@ -270,6 +273,7 @@ public final class BuildModeController {
 		areaCornerA = null;
 		areaCornerB = null;
 		selectedFacing = null;
+		placeAgainst = null;
 		placeUpperHalf = false;
 		facing = Direction.NORTH;
 		pendingPlaceTicks = -1;
@@ -282,6 +286,7 @@ public final class BuildModeController {
 		if (active) {
 			breakHeld = ClientKeyBindings.BUILD_BREAK.isDown();
 			selectedFacing = null;
+			placeAgainst = null;
 			placeUpperHalf = false;
 			areaCornerA = null;
 			areaCornerB = null;
@@ -496,8 +501,13 @@ public final class BuildModeController {
 
 		tickPendingPlacement(client, player);
 
+		placeAgainstFromKeys(client, player);
+
 		if (ClientKeyBindings.pressed(ClientKeyBindings.BUILD_PLACE)) {
 			place(client, player);
+			if (pendingPlaceTicks < 0) {
+				placeAgainst = null;
+			}
 		}
 
 		if (ClientKeyBindings.pressed(ClientKeyBindings.BUILD_CYCLE_FACING_REVERSE)) {
@@ -584,6 +594,35 @@ public final class BuildModeController {
 			AutoWalkController.startExact(client, player, cursor, name, null);
 		} else {
 			AutoWalkController.start(client, player, cursor, name);
+		}
+	}
+
+	private static void placeAgainstFromKeys(Minecraft client, LocalPlayer player) {
+		if (ClientKeyBindings.pressed(ClientKeyBindings.BUILD_PLACE_AGAINST_LEFT)) {
+			placeAgainstSide(client, player, facing.getCounterClockWise());
+		} else if (ClientKeyBindings.pressed(ClientKeyBindings.BUILD_PLACE_AGAINST_RIGHT)) {
+			placeAgainstSide(client, player, facing.getClockWise());
+		} else if (ClientKeyBindings.pressed(ClientKeyBindings.BUILD_PLACE_AGAINST_FORWARD)) {
+			placeAgainstSide(client, player, facing);
+		} else if (ClientKeyBindings.pressed(ClientKeyBindings.BUILD_PLACE_AGAINST_BACK)) {
+			placeAgainstSide(client, player, facing.getOpposite());
+		} else if (ClientKeyBindings.pressed(ClientKeyBindings.BUILD_PLACE_AGAINST_ABOVE)) {
+			placeAgainstSide(client, player, Direction.UP);
+		} else if (ClientKeyBindings.pressed(ClientKeyBindings.BUILD_PLACE_AGAINST_BELOW)) {
+			placeAgainstSide(client, player, Direction.DOWN);
+		}
+	}
+
+	/**
+	 * Places a block in the cursor cell resting against the neighbor on {@code side}, and only that
+	 * one - the same placement as the Place key, but without the automatic choice of neighbor. When
+	 * the placement has to wait for a rotation to sync, the side is held until it fires.
+	 */
+	private static void placeAgainstSide(Minecraft client, LocalPlayer player, Direction side) {
+		placeAgainst = side;
+		place(client, player);
+		if (pendingPlaceTicks < 0) {
+			placeAgainst = null;
 		}
 	}
 
@@ -1123,9 +1162,12 @@ public final class BuildModeController {
 			Vec3 point = pointOnShape(level, player, cursor, cursorState);
 			return hasClearLineOfSight(level, player, cursor, point) ? point : null;
 		}
-		for (Direction face : faceTryOrder(null)) {
-			BlockPos neighborPos = cursor.relative(face);
-			BlockState neighborState = level.getBlockState(neighborPos);
+		for (Direction face : faceTryOrder(null)) {
+
+			BlockPos neighborPos = cursor.relative(face);
+
+			BlockState neighborState = level.getBlockState(neighborPos);
+
 			if (neighborState.canBeReplaced()) {
 				continue;
 			}
@@ -1212,6 +1254,7 @@ public final class BuildModeController {
 				case BUCKET -> attemptBucketUse(client, player);
 			}
 		} finally {
+			placeAgainst = null;
 			player.setYRot(pendingSavedYaw);
 			player.setXRot(pendingSavedPitch);
 			player.setOldRot();
@@ -1411,6 +1454,9 @@ public final class BuildModeController {
 	 * #selectedFacing} instead, or the result comes out backwards.
 	 */
 	private static Direction[] faceTryOrder(Block block) {
+		if (placeAgainst != null) {
+			return new Direction[] {placeAgainst};
+		}
 		Direction[] basePriority = placeUpperHalf ? FACE_PRIORITY_UPPER_HALF : FACE_PRIORITY;
 		if (selectedFacing == null) {
 			return basePriority;

@@ -3,7 +3,6 @@ package com.nibblenerds.unitedminecraft.client.combat;
 import com.nibblenerds.unitedminecraft.client.CameraUtil;
 import com.nibblenerds.unitedminecraft.client.scanner.ScannerController;
 import com.nibblenerds.unitedminecraft.client.settings.UnitedMinecraftConfig;
-import java.util.Optional;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -17,7 +16,6 @@ import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -44,14 +42,11 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class BowBeaconController {
 	private static final double SEARCH_RANGE = 64.0;
-	private static final int MAX_FLIGHT_TICKS = 100;
 	// A hit is predicted against the target's box grown by this much: the arrow itself has some
 	// width, and aim by ear is not pixel-perfect. Leaving the lock needs more error than entering
 	// it, so the tone does not stutter when the aim sits right on the edge.
 	private static final double HIT_MARGIN_BLOCKS = 0.25;
 	private static final double HIT_RELEASE_MARGIN_BLOCKS = 0.6;
-	private static final double PROJECTILE_GRAVITY = 0.05;
-	private static final double PROJECTILE_DRAG = 0.99;
 	// How much of each tick's measured movement replaces the remembered velocity. Client-side
 	// positions of other entities arrive in lerped steps, so a raw one-tick difference is jumpy.
 	private static final double VELOCITY_SMOOTHING = 0.3;
@@ -134,7 +129,8 @@ public final class BowBeaconController {
 
 		double yawError = Mth.wrapDegrees(aim.yaw() - player.getYRot());
 		double pitchError = aim.pitch() - player.getXRot();
-		onTarget = speed > 0.0 && wouldHit(player, target, velocity, speed, onTarget ? HIT_RELEASE_MARGIN_BLOCKS : HIT_MARGIN_BLOCKS);
+		onTarget = speed > 0.0 && ShotSimulator.fly(player, target, velocity, speed,
+				onTarget ? HIT_RELEASE_MARGIN_BLOCKS : HIT_MARGIN_BLOCKS, false) == ShotSimulator.Shot.HIT;
 
 		CombatBeacon.guide(client, player, eye, aimPoint.x - eye.x, aimPoint.z - eye.z, yawError, pitchError, onTarget);
 	}
@@ -191,34 +187,5 @@ public final class BowBeaconController {
 		}
 		double ticks = Math.min(center.distanceTo(eye) / speed, MAX_LEAD_TICKS);
 		return center.add(velocity.scale(ticks));
-	}
-
-	/**
-	 * Flies an arrow from the player's real look direction and says whether it reaches the target
-	 * before a block stops it. The target is moved along its velocity each tick alongside the
-	 * arrow, and its box grown by {@code margin}.
-	 */
-	private static boolean wouldHit(LocalPlayer player, Entity target, Vec3 velocity, double speed, double margin) {
-		Level level = player.level();
-		Vec3 position = player.getEyePosition();
-		Vec3 motion = player.getLookAngle().scale(speed);
-		AABB box = target.getBoundingBox().inflate(margin);
-		for (int tick = 0; tick < MAX_FLIGHT_TICKS; tick++) {
-			Vec3 next = position.add(motion);
-			AABB movedBox = box.move(velocity.scale(tick + 1));
-			Optional<Vec3> entityHit = movedBox.clip(position, next);
-			BlockHitResult blockHit = level.clip(new ClipContext(position, next, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
-			boolean blocked = blockHit.getType() != HitResult.Type.MISS;
-			if (entityHit.isPresent()) {
-				// Hit the target unless a block is in the way first on this same step.
-				return !blocked || position.distanceToSqr(entityHit.get()) <= position.distanceToSqr(blockHit.getLocation());
-			}
-			if (blocked) {
-				return false;
-			}
-			position = next;
-			motion = new Vec3(motion.x * PROJECTILE_DRAG, motion.y * PROJECTILE_DRAG - PROJECTILE_GRAVITY, motion.z * PROJECTILE_DRAG);
-		}
-		return false;
 	}
 }

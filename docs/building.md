@@ -64,6 +64,13 @@ narrates it, and locks the cursor's movement to that orientation.
   torch, lever or button to a specific side without turning. There is a brief
   pause between place and the block appearing while a facing is selected, since
   the choice must reach the server first. That is expected, not lag.
+- **Placing against a chosen side:** Ctrl with an arrow key or Page Up/Down places a
+  block the way the Place key does, but resting against the block on that side of the
+  cursor - Ctrl+Left against the block to the cursor's left, Ctrl+Up the one ahead,
+  Ctrl+Page Up the one above - with the sides turning along with the cursor's
+  orientation. The block still appears in the cursor's cell. If there is nothing to rest
+  against on that side the place fails, instead of using another. It combines with J,
+  which still chooses the direction the block faces.
 - **Upper or lower half:** Ctrl+J toggles upside-down stairs, top slabs, and a
   trapdoor that opens from the top.
 - **When a block cannot be placed,** the reason is narrated: you are standing in

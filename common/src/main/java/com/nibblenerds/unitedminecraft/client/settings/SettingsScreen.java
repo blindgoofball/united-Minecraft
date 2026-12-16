@@ -34,6 +34,8 @@ public final class SettingsScreen extends SettingsListScreen {
 		y = addButton(x, y, "united_minecraft.settings_screen.category.general",
 				() -> Minecraft.getInstance().gui.setScreen(new GeneralSettingsScreen()));
 
+		y = addButton(x, y, "united_minecraft.settings_screen.category.narrator",
+				() -> Minecraft.getInstance().gui.setScreen(new NarratorSettingsScreen()));
 		y = addButton(x, y, "united_minecraft.settings_screen.category.ai",
 				() -> Minecraft.getInstance().gui.setScreen(new AiSettingsScreen()));
 

@@ -121,6 +121,12 @@ public final class UnitedMinecraftConfig {
 	public boolean titleNarrationEnabled = true;
 	/** Read an item's tooltip (enchantments, effects and so on, not just name and durability) when switching to it in the hotbar. */
 	public boolean hotbarTooltipsEnabled = true;
+	/** In inventory and container screens, arrow keys stop at the edge of a slot group instead of moving into the next one. */
+	public boolean arrowKeysStayInSlotGroup = false;
+	/** Screen narration includes an element's position, such as "3 of 9" - see {@link com.nibblenerds.unitedminecraft.client.mixin.NarrationFilterMixin}. */
+	public boolean narrateElementPositions = true;
+	/** Screen narration includes the game's hints and usage text, such as "Press Tab to navigate". */
+	public boolean narrateHints = true;
 	/** Spoken and audio alerts while gliding on an elytra - see {@link ElytraAwarenessController}. */
 	public boolean elytraAwarenessEnabled = true;
 	/** After an elytra flight to a Scanner target lands short of it, walk the rest of the way - see {@link ElytraLandingController}. */
