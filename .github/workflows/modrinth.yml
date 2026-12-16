@@ -1,0 +1,113 @@
+# Publishes a release to Modrinth. When a GitHub release is published, the jars attached to it are
+# uploaded as one Modrinth version per loader, with the release notes as the changelog. Needs the
+# repository secret MODRINTH_TOKEN (a Modrinth token with the "Create versions" scope) and the
+# repository variable MODRINTH_PROJECT_ID.
+#
+# It can also be run by hand with an existing release tag. That run only prints what it would
+# upload unless "publish" is ticked, so it can be tried without putting anything on Modrinth.
+
+name: modrinth
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag to publish, e.g. v2.6.0+mc26.4'
+        required: true
+      publish:
+        description: 'Really upload to Modrinth (leave off to only print what would be uploaded)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  modrinth:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: publish to modrinth
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
+          PUBLISH: ${{ github.event_name == 'release' || inputs.publish }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+
+          # The tag is v{mod_version}+mc{minecraft_version}, e.g. v2.6.0+mc26.4.
+          if [[ ! "$TAG" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)\+mc([0-9][0-9.]*)$ ]]; then
+            echo "Tag '$TAG' is not of the form v{mod_version}+mc{minecraft_version}" >&2
+            exit 1
+          fi
+          VERSION="${BASH_REMATCH[1]}"
+          GAME_VERSION="${BASH_REMATCH[2]}"
+
+          if [[ "$PUBLISH" == "true" ]]; then
+            : "${MODRINTH_TOKEN:?The MODRINTH_TOKEN secret is not set}"
+            : "${PROJECT_ID:?The MODRINTH_PROJECT_ID variable is not set}"
+          fi
+
+          mkdir jars
+          gh release download "$TAG" --repo "$REPO" --dir jars --pattern '*.jar'
+          gh release view "$TAG" --repo "$REPO" --json body --jq .body > changelog.md
+          PRERELEASE=$(gh release view "$TAG" --repo "$REPO" --json isPrerelease --jq .isPrerelease)
+          VERSION_TYPE=release
+          [[ "$PRERELEASE" == "true" ]] && VERSION_TYPE=beta
+
+          published=0
+          for LOADER in fabric neoforge; do
+            JAR=$(ls jars/*"-$LOADER.jar" 2>/dev/null | head -n 1 || true)
+            if [[ -z "$JAR" ]]; then
+              echo "No $LOADER jar on $TAG, skipping it"
+              continue
+            fi
+
+            # Fabric API is only needed by the Fabric jar, which is why each loader is its own version.
+            DEPENDENCIES='[]'
+            if [[ "$LOADER" == "fabric" ]]; then
+              DEPENDENCIES='[{"project_id":"P7dR8mSH","dependency_type":"required"}]'
+            fi
+
+            jq -n \
+              --arg name "United MC $VERSION" \
+              --arg number "$VERSION" \
+              --rawfile changelog changelog.md \
+              --arg game "$GAME_VERSION" \
+              --arg loader "$LOADER" \
+              --arg type "$VERSION_TYPE" \
+              --arg project "$PROJECT_ID" \
+              --arg file "$(basename "$JAR")" \
+              --argjson dependencies "$DEPENDENCIES" \
+              '{name: $name, version_number: $number, changelog: $changelog,
+                dependencies: $dependencies, game_versions: [$game], version_type: $type,
+                loaders: [$loader], featured: true, status: "listed", project_id: $project,
+                file_parts: [$file], primary_file: $file}' > "data-$LOADER.json"
+
+            echo "::group::$LOADER version"
+            jq 'del(.changelog)' "data-$LOADER.json"
+            echo "file: $JAR"
+            echo "::endgroup::"
+
+            if [[ "$PUBLISH" == "true" ]]; then
+              curl --fail-with-body --silent --show-error \
+                --user-agent "$REPO/modrinth-workflow" \
+                -H "Authorization: $MODRINTH_TOKEN" \
+                -F "data=<data-$LOADER.json;type=application/json" \
+                -F "$(basename "$JAR")=@$JAR" \
+                https://api.modrinth.com/v2/version
+              echo
+            fi
+            published=$((published + 1))
+          done
+
+          if [[ "$published" -eq 0 ]]; then
+            echo "No loader jars found on $TAG" >&2
+            exit 1
+          fi
+          if [[ "$PUBLISH" != "true" ]]; then
+            echo "Dry run: nothing was uploaded. Run again with 'publish' ticked to upload."
+          fi
