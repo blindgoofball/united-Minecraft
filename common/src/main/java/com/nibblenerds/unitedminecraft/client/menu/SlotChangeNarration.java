@@ -83,7 +83,7 @@ public final class SlotChangeNarration {
 	}
 
 	/** The slot widget at the end of the screen's focus path, if the path ends in one. */
-	static SlotWidget focusedSlot(Screen screen) {
+	public static SlotWidget focusedSlot(Screen screen) {
 		GuiEventListener current = screen;
 		while (current instanceof ContainerEventHandler handler) {
 			GuiEventListener next = handler.getFocused();

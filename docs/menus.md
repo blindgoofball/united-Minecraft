@@ -16,6 +16,8 @@ navigation and narration, with a few additions:
 - Arrow keys move between slot groups too: down from the bottom row of your inventory reaches
   the hotbar. The General setting **Arrow Keys Stay Within a Slot Group** (off by default) makes
   an arrow key at the edge of a group do nothing instead; Tab still moves between groups.
+- On your own inventory, the crafting table and the furnaces, arrow keys never pass between the slots
+  and the Recipe Book button or its panel, in either direction; Tab crosses over.
 
 - **Letters** jump to the next slot in the same group whose item name starts with that
   letter, wrapping around, so repeating it cycles through every match. A letter with
