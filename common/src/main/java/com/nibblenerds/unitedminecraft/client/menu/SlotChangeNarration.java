@@ -44,6 +44,27 @@ public final class SlotChangeNarration {
 	}
 
 	/**
+	 * A container's contents arrive after its screen has opened and read the first slot, as empty.
+	 * Say that slot again once they are in, unless it really is empty or has already been heard
+	 * with what is in it now.
+	 */
+	public static void onContainerContent(Minecraft client) {
+		Screen screen = client.gui.screen();
+		SlotWidget slot = screen == null ? null : focusedSlot(screen);
+		if (slot == null) {
+			return;
+		}
+		ItemStack now = slot.slot().getItem();
+		boolean heard = screen == lastScreen && slot == lastSlot && ItemStack.matches(now, lastStack);
+		lastScreen = screen;
+		lastSlot = slot;
+		lastStack = now.copy();
+		if (!heard && !now.isEmpty()) {
+			KeyboardNarration.schedule(screen);
+		}
+	}
+
+	/**
 	 * Takes the focused slot as it is now as the one nothing has changed from, for a change the
 	 * player made and has already heard about - stepping a bundle's selection, which changes the
 	 * stack but is announced on its own.
