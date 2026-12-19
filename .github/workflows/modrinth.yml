@@ -50,7 +50,7 @@ jobs:
           # the tag, so a release can say it also runs on earlier patch versions. Without it, only
           # the tag's own version is listed.
           LISTED=$(gh api -H "Accept: application/vnd.github.raw" \
-            "repos/$REPO/contents/gradle.properties?ref=$TAG" \
+            "repos/$REPO/contents/gradle.properties?ref=${TAG//+/%2B}" \
             | tr -d '\r' | sed -n 's/^modrinth_game_versions=//p' | head -n 1)
           GAME_VERSIONS=$(jq -cn --arg list "${LISTED:-$GAME_VERSION}" \
             '$list | split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(length > 0))')
