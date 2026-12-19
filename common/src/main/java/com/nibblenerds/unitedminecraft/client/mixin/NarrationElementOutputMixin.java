@@ -25,6 +25,11 @@ public interface NarrationElementOutputMixin {
 	private void unitedMinecraft$filterOne(NarratedElementType type, Component contents, CallbackInfo ci) {
 		if (isInstruction(type) && NarrationHints.isInstruction(contents)) {
 			ci.cancel();
+			Boolean checked = NarrationHints.checkboxState(contents);
+			if (checked != null) {
+				((NarrationElementOutput) this).add(type, Component.translatable(checked
+						? "united_minecraft.narrate.checked" : "united_minecraft.narrate.not_checked"));
+			}
 		}
 	}
 

@@ -26,6 +26,28 @@ public final class NarrationHints {
 				&& (key.endsWith(".usage") || key.contains(".usage."));
 	}
 
+	/**
+	 * The checkbox state a checkbox's instruction carries, or null if this is not one. Vanilla says
+	 * whether a checkbox is ticked only through "Press Enter to uncheck" / "...to check", so dropping
+	 * the instruction would drop the state with it.
+	 *
+	 * @return TRUE if checked, FALSE if not, null otherwise
+	 */
+	public static Boolean checkboxState(Component text) {
+		if (text != null && text.getContents() instanceof TranslatableContents translatable) {
+			String key = translatable.getKey();
+			if (key.startsWith("narration.checkbox.usage.")) {
+				if (key.endsWith(".uncheck")) {
+					return Boolean.TRUE;
+				}
+				if (key.endsWith(".check")) {
+					return Boolean.FALSE;
+				}
+			}
+		}
+		return null;
+	}
+
 	/** Whether this text is, as a whole, one of those instructions. */
 	public static boolean isInstruction(Component text) {
 		return text != null && text.getContents() instanceof TranslatableContents translatable
