@@ -46,6 +46,15 @@ jobs:
           VERSION="${BASH_REMATCH[1]}"
           GAME_VERSION="${BASH_REMATCH[2]}"
 
+          # The Minecraft versions to list come from modrinth_game_versions in gradle.properties at
+          # the tag, so a release can say it also runs on earlier patch versions. Without it, only
+          # the tag's own version is listed.
+          LISTED=$(gh api -H "Accept: application/vnd.github.raw" \
+            "repos/$REPO/contents/gradle.properties?ref=$TAG" \
+            | tr -d '\r' | sed -n 's/^modrinth_game_versions=//p' | head -n 1)
+          GAME_VERSIONS=$(jq -cn --arg list "${LISTED:-$GAME_VERSION}" \
+            '$list | split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(length > 0))')
+
           if [[ "$PUBLISH" == "true" ]]; then
             : "${MODRINTH_TOKEN:?The MODRINTH_TOKEN secret is not set}"
             : "${PROJECT_ID:?The MODRINTH_PROJECT_ID variable is not set}"
@@ -76,14 +85,14 @@ jobs:
               --arg name "United MC $VERSION" \
               --arg number "$VERSION" \
               --rawfile changelog changelog.md \
-              --arg game "$GAME_VERSION" \
+              --argjson games "$GAME_VERSIONS" \
               --arg loader "$LOADER" \
               --arg type "$VERSION_TYPE" \
               --arg project "$PROJECT_ID" \
               --arg file "$(basename "$JAR")" \
               --argjson dependencies "$DEPENDENCIES" \
               '{name: $name, version_number: $number, changelog: $changelog,
-                dependencies: $dependencies, game_versions: [$game], version_type: $type,
+                dependencies: $dependencies, game_versions: $games, version_type: $type,
                 loaders: [$loader], featured: false, status: "listed", project_id: $project,
                 file_parts: [$file], primary_file: $file}' > "data-$LOADER.json"
 

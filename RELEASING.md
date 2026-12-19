@@ -26,6 +26,11 @@ still answers both questions a person holding it has to answer:
 - Fabric jar: `united-minecraft-{mod_version}+mc{minecraft_version}-fabric.jar`
 - NeoForge jar: `united-minecraft-{mod_version}+mc{minecraft_version}-neoforge.jar`
 
+Modrinth is the one place that can list more than that one version. Set
+`modrinth_game_versions` in `gradle.properties` to every Minecraft version the release has been run
+on (e.g. `26.4,26.4.1`) and the `modrinth` workflow lists the release under all of them. Update it
+when `minecraft_version` changes; if it is missing, only the tag's version is listed.
+
 There is one tag per release, not one per loader. Both jars are attached to
 that single GitHub release.
 
