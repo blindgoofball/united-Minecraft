@@ -1,5 +1,7 @@
 package com.nibblenerds.unitedminecraft.client;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -46,5 +48,13 @@ class NarrationHintsTest {
 		assertTrue(NarrationHints.allInstructions(usage, close));
 		assertFalse(NarrationHints.allInstructions(usage, Component.literal("Sharpness V")));
 		assertFalse(NarrationHints.allInstructions());
+	}
+
+	@Test
+	void checkboxInstructionsCarryTheState() {
+		assertEquals(Boolean.TRUE, NarrationHints.checkboxState(Component.translatable("narration.checkbox.usage.focused.uncheck")));
+		assertEquals(Boolean.FALSE, NarrationHints.checkboxState(Component.translatable("narration.checkbox.usage.hovered.check")));
+		assertNull(NarrationHints.checkboxState(Component.translatable("narration.checkbox.usage.focused")));
+		assertNull(NarrationHints.checkboxState(Component.translatable("narration.button.usage.focused")));
 	}
 }
