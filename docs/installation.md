@@ -180,11 +180,4 @@ Minecraft's normal narrator on its own.
 
 ### Using Linda on Linux
 
-Start Linda before launching Minecraft. Prism can speak through Linda using
-her Orca-compatible D-Bus service. If you see `Loaded Prism speech backend 'Orca'`
-in the game log, that can mean Linda is handling narration. You do not need
-to start Orca alongside Linda.
-
-If the game is silent, check that Linda speaks in another application and
-press Ctrl+B in Minecraft to select All. If you use a sandboxed launcher,
-check that the game can reach Linda on the desktop session bus.
+Linda works with United Minecraft. Prism reaches it through Orca's D-Bus service, so the game log shows `Loaded Prism speech backend 'Orca'` even when Linda is the one speaking, and you don't need Orca running as well.
