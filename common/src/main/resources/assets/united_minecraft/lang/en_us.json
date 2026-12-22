@@ -1,4 +1,5 @@
 {
+	"united_minecraft.narrate.tripped": "%s tripped you with a white cane",
 	"united_minecraft.keybind.narrate_coordinates": "Narrate Coordinates, Standing Block, and Biome",
 	"united_minecraft.keybind.narrate_light_level": "Narrate Light Level",
 	"united_minecraft.keybind.narrate_chunk": "Narrate Chunk and Distance to Chunk Borders",
