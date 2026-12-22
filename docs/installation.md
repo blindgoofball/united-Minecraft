@@ -177,3 +177,7 @@ If a screen reader (or other Prism-supported speech backend) is available,
 United Minecraft speaks through it automatically for better screen-reader
 output - there's nothing to set up for that part. Otherwise, it falls back to
 Minecraft's normal narrator on its own.
+
+### Using Linda on Linux
+
+Linda works with United Minecraft. Prism reaches it through Orca's D-Bus service, so the game log shows `Loaded Prism speech backend 'Orca'` even when Linda is the one speaking, and you don't need Orca running as well.
