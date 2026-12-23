@@ -37,6 +37,8 @@ navigation and narration, with a few additions:
   which the game never says. It is rebindable in the Keybindings screen.
 - A bundle's slot also says how full it is and what is in it, the selected item first.
 - A slot holding a damageable item (tools, weapons, armor) says its durability after its name, as the hotbar does.
+- An anvil's result slot says its enchantment cost after its name, and **Not enough levels** when
+  you cannot afford it. When the work is too expensive the empty result slot says **Too Expensive!**
 - A slot is said again when what is in it changes while you are on it.
 
 ## Advancements

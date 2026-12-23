@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.nibblenerds.unitedminecraft.client.ItemDescriptions;
 import com.nibblenerds.unitedminecraft.client.SlotLabels;
+import com.nibblenerds.unitedminecraft.client.menu.AnvilCostNarration;
 import com.nibblenerds.unitedminecraft.client.settings.UnitedMinecraftConfig;
 
 import net.minecraft.client.Minecraft;
@@ -34,6 +35,7 @@ public abstract class SlotWidgetMixin {
 	 * the Narrator setting for hints removes and which is read only when that text changes, not on
 	 * every move between slots. Put that fact after the slot's own name and contents - "Slot 3,
 	 * empty, carrying Oak Log" - whatever the hints setting, and nothing when the cursor is empty.
+	 * An anvil's result slot also says what it costs, see {@link AnvilCostNarration}.
 	 */
 	@Inject(method = "createNarrationTitle", at = @At("RETURN"), cancellable = true)
 	private void unitedMinecraft$addCarried(Component name, Component position, CallbackInfoReturnable<Component> cir) {
@@ -43,6 +45,13 @@ public abstract class SlotWidgetMixin {
 		}
 		if (Minecraft.getInstance().player == null) {
 			return;
+		}
+		Component cost = AnvilCostNarration.forSlot((SlotWidget) (Object) this, Minecraft.getInstance().player);
+		if (cost != null) {
+			cir.setReturnValue(Component.empty()
+					.append(cir.getReturnValue())
+					.append(Component.literal(", "))
+					.append(cost));
 		}
 		ItemStack carried = Minecraft.getInstance().player.containerMenu.getCarried();
 		if (carried.isEmpty()) {
