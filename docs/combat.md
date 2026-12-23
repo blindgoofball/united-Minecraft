@@ -35,6 +35,24 @@ An **attack-ready cue** plays the moment your weapon's attack-strength meter
 refills, so you know when a hit will land at full strength. Settings sets it to
 Combat Mode only, always, or never.
 
+## Mace smash countdown
+
+Falling onto a mob with a mace in your main hand, while the Scanner is locked onto
+it or Combat Mode has picked it, plays a count-in: two cow bell beats, then a
+higher one. Press attack on the higher beat, in time with the other two.
+
+- A short fall brings the beats closer together, and a very short one may give
+  only one count before the higher beat, or none.
+- Nothing plays if the fall is too small for a smash, or you will land or pass
+  by without getting within reach.
+- The Scanner lock and Combat Mode's Lock On aim for you. With the Beacon style,
+  aiming at the mob is up to you.
+- A swing that hits nothing blocks your attacks for half a second, so wait for
+  the higher beat.
+- It never attacks for you.
+
+It is on by default and can be turned off under Modes & Movement in Settings.
+
 ## Bow Beacon
 
 An optional setting, off by default. While you draw a bow, hold a loaded

@@ -4,6 +4,7 @@ import com.nibblenerds.unitedminecraft.client.combat.ArrowHitController;
 import com.nibblenerds.unitedminecraft.client.combat.BowBeaconController;
 import com.nibblenerds.unitedminecraft.client.combat.CombatBeacon;
 import com.nibblenerds.unitedminecraft.client.combat.CombatModeController;
+import com.nibblenerds.unitedminecraft.client.combat.MaceCueController;
 import com.nibblenerds.unitedminecraft.client.combat.HostileRadarController;
 import com.nibblenerds.unitedminecraft.client.travel.BoatAwarenessController;
 import com.nibblenerds.unitedminecraft.client.travel.BoatController;
@@ -153,6 +154,7 @@ public final class AccessibilityTickHandler {
 			ClientKeyBindings.resetPressState();
 			BuildModeController.reset();
 			CombatModeController.reset();
+			MaceCueController.reset();
 			BowBeaconController.reset();
 			MapMarkerController.reset();
 			NamedBlockController.reset();
@@ -333,6 +335,8 @@ public final class AccessibilityTickHandler {
 			// Same reasoning - the attack-strength meter keeps recharging regardless of what
 			// else is going on, and CombatCueMode.ALWAYS needs it tracked outside Combat Mode too.
 			CombatModeController.tickAttackCue(client, player);
+			// After the chain above, which is what picks and aims at the target being fallen onto.
+			MaceCueController.tick(client, player);
 			// Same reasoning - the Beacon style of Combat Mode never touches rotation, so it runs
 			// alongside whichever mode does.
 			BowBeaconController.tick(client, player);

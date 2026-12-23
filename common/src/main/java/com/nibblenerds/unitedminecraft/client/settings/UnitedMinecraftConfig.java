@@ -88,6 +88,8 @@ public final class UnitedMinecraftConfig {
 	public boolean buildModeAreaLockHeight = false;
 	public CombatCueMode combatCueMode = CombatCueMode.COMBAT_MODE_ONLY;
 	public CombatStyle combatStyle = CombatStyle.LOCK_ON;
+	/** Count-in to a mace smash while falling onto a locked mob - see {@code MaceCueController}. */
+	public boolean maceCueEnabled = true;
 	/** Beacon guidance while drawing a bow - see {@link BowBeaconController}. Off by default. */
 	public boolean bowBeaconEnabled = false;
 	public boolean durabilityAwarenessEnabled = true;
