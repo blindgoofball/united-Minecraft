@@ -24,6 +24,9 @@ and default keybindings (both are useful context when touching related code).
 When a change alters what a player can do or hear, update the matching page in `docs/` in the
 same commit, describing current behavior only - the release notes carry what changed.
 
+The `cane` package is an easter egg (a stick renamed "white cane"), server-side only and
+deliberately undocumented: leave it out of `docs/`, the README and release notes.
+
 ## Commands
 
 ```bash

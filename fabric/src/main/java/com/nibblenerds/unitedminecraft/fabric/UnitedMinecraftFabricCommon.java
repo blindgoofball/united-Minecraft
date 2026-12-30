@@ -1,5 +1,6 @@
 package com.nibblenerds.unitedminecraft.fabric;
 
+import com.nibblenerds.unitedminecraft.cane.WhiteCane;
 import com.nibblenerds.unitedminecraft.share.ShareCommand;
 import com.nibblenerds.unitedminecraft.share.ShareRelay;
 import com.nibblenerds.unitedminecraft.share.SharePayloads;
@@ -10,12 +11,15 @@ import com.nibblenerds.unitedminecraft.world.WorldIdRelay;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
 
 /**
  * Fabric's common (both-sides) entrypoint - the only part of the mod that runs on a server. It
@@ -77,7 +81,19 @@ public class UnitedMinecraftFabricCommon implements ModInitializer {
 			StructureScanner.clear();
 			ShareRelay.clear();
 			WorldIdRelay.clear();
+			WhiteCane.clear();
 		});
+
+		ServerTickEvents.END_SERVER_TICK.register(WhiteCane::tick);
+		UseItemCallback.EVENT.register((player, level, hand) -> {
+			if (player instanceof ServerPlayer serverPlayer) {
+				WhiteCane.onUse(serverPlayer, hand);
+			}
+			return InteractionResult.PASS;
+		});
+		AttackEntityCallback.EVENT.register((player, level, hand, entity, hit) ->
+				player instanceof ServerPlayer attacker && entity instanceof ServerPlayer victim
+						&& WhiteCane.onAttack(attacker, victim) ? InteractionResult.SUCCESS : InteractionResult.PASS);
 
 		PayloadTypeRegistry.serverboundPlay().register(SharePayloads.TargetsRequest.TYPE, SharePayloads.TargetsRequest.STREAM_CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(SharePayloads.Targets.TYPE, SharePayloads.Targets.STREAM_CODEC);

@@ -24,10 +24,7 @@
 		]
 	},
 	"mixins": [
-		{
-			"config": "united_minecraft.client.mixins.json",
-			"environment": "client"
-		}
+		"united_minecraft.client.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.19.5",

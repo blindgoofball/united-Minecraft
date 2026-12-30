@@ -87,6 +87,11 @@ public final class CombatModeController {
 		return UnitedMinecraftConfig.get().combatStyle == UnitedMinecraftConfig.CombatStyle.BEACON;
 	}
 
+	/** The mob Combat Mode has picked, in either style, or null. */
+	static Entity target() {
+		return enabled ? target : null;
+	}
+
 	public static void reset() {
 		enabled = false;
 		CombatBeacon.stop();

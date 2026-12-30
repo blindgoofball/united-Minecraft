@@ -1,5 +1,6 @@
 package com.nibblenerds.unitedminecraft.neoforge;
 
+import com.nibblenerds.unitedminecraft.cane.WhiteCane;
 import com.nibblenerds.unitedminecraft.share.ShareCommand;
 import com.nibblenerds.unitedminecraft.share.ShareRelay;
 import com.nibblenerds.unitedminecraft.share.SharePayloads;
@@ -13,7 +14,9 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -89,6 +92,20 @@ public class UnitedMinecraftNeoForgeCommon {
 			StructureScanner.clear();
 			ShareRelay.clear();
 			WorldIdRelay.clear();
+			WhiteCane.clear();
+		});
+
+		NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class, event -> WhiteCane.tick(event.getServer()));
+		NeoForge.EVENT_BUS.addListener(PlayerInteractEvent.RightClickItem.class, event -> {
+			if (event.getEntity() instanceof ServerPlayer player) {
+				WhiteCane.onUse(player, event.getHand());
+			}
+		});
+		NeoForge.EVENT_BUS.addListener(AttackEntityEvent.class, event -> {
+			if (event.getEntity() instanceof ServerPlayer attacker && event.getTarget() instanceof ServerPlayer victim
+					&& WhiteCane.onAttack(attacker, victim)) {
+				event.setCanceled(true);
+			}
 		});
 	}
 }

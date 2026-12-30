@@ -6,7 +6,7 @@ import java.util.Locale;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
-/** Arrow-key turn speed, Build Mode action narration, Combat cue mode, mode on/off sounds, elytra flight alerts, boat steering and alerts, Eye of Ender cues, Auto-Walk auto-sprint, and Mount jump cue - see {@link SettingsScreen}. */
+/** Arrow-key turn speed, Build Mode action narration, Combat cue mode, mace smash countdown, mode on/off sounds, elytra flight alerts, boat steering and alerts, Eye of Ender cues, Auto-Walk auto-sprint, and Mount jump cue - see {@link SettingsScreen}. */
 final class ModesMovementSettingsScreen extends SettingsListScreen {
 	ModesMovementSettingsScreen() {
 		super(Component.translatable("united_minecraft.modes_movement_screen.title"));
@@ -38,6 +38,8 @@ final class ModesMovementSettingsScreen extends SettingsListScreen {
 				List.of(UnitedMinecraftConfig.CombatCueMode.values()), config.combatCueMode,
 				mode -> Component.translatable("united_minecraft.settings_screen.combat_cue_mode." + mode.name().toLowerCase(Locale.ROOT)),
 				value -> config.combatCueMode = value);
+		y = addToggle(x, y, "united_minecraft.settings_screen.mace_cue_enabled",
+				config.maceCueEnabled, value -> config.maceCueEnabled = value);
 		y = addToggle(x, y, "united_minecraft.settings_screen.mode_toggle_sounds_enabled",
 				config.modeToggleSoundsEnabled, value -> config.modeToggleSoundsEnabled = value);
 		y = addToggle(x, y, "united_minecraft.settings_screen.elytra_awareness_enabled",

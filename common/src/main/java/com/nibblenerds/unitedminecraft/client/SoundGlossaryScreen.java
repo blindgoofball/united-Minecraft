@@ -1,6 +1,7 @@
 package com.nibblenerds.unitedminecraft.client;
 
 import com.nibblenerds.unitedminecraft.client.combat.CombatBeacon;
+import com.nibblenerds.unitedminecraft.client.combat.MaceCueController;
 import com.nibblenerds.unitedminecraft.client.audio.BuildCursorSound;
 import com.nibblenerds.unitedminecraft.client.audio.CueVolume;
 import com.nibblenerds.unitedminecraft.client.audio.WallToneVoice;
@@ -68,6 +69,10 @@ public final class SoundGlossaryScreen extends Screen {
 			GlossaryEntry.vanilla("united_minecraft.glossary.autowalk_arrived", SoundEvents.NOTE_BLOCK_CHIME::value, 0.7f, 1.4f),
 			GlossaryEntry.vanilla("united_minecraft.glossary.autowalk_stopped", SoundEvents.NOTE_BLOCK_BASS::value, 0.7f, 0.7f),
 			GlossaryEntry.vanilla("united_minecraft.glossary.combat_cue", SoundEvents.NOTE_BLOCK_XYLOPHONE::value, 0.5f, 1.4f),
+			new GlossaryEntry("united_minecraft.glossary.mace_count",
+					(client, player) -> client.getSoundManager().play(MaceCueController.previewBeat(false))),
+			new GlossaryEntry("united_minecraft.glossary.mace_strike",
+					(client, player) -> client.getSoundManager().play(MaceCueController.previewBeat(true))),
 			new GlossaryEntry("united_minecraft.glossary.combat_beacon_ping", CombatBeacon::previewPing),
 			new GlossaryEntry("united_minecraft.glossary.combat_beacon_lock", CombatBeacon::previewLock),
 			GlossaryEntry.vanilla("united_minecraft.glossary.blocked_shot", SoundEvents.NOTE_BLOCK_BASEDRUM::value, 0.8f, 0.7f),
